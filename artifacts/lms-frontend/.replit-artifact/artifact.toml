@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "LMS — Learning Management System"
+version = "1.0.0"
+id = "artifacts/lms-frontend"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18628
+
+[services.development]
+run = "pnpm --filter @workspace/lms-frontend run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lms-frontend", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/lms-frontend/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18628"
+BASE_PATH = "/"
